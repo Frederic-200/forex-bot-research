@@ -1,0 +1,16 @@
+# Settings used when MODE=live. No secrets in this file.
+
+broker: ctrader
+
+symbols:
+  - EURUSD
+
+timeframes:
+  - H1
+  - H4
+
+heartbeat_seconds: 60
+
+# Live trading refuses to start unless the broker account ID is listed here.
+# Leave empty until you are ready to go live.
+allowed_account_ids: []

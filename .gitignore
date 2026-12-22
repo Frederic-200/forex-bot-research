@@ -1,0 +1,27 @@
+# Secrets: never commit real credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data and logs
+/data/
+/logs/
+*.sqlite
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,24 @@
+# Settings used when MODE=sandbox (the default). No secrets in this file.
+
+# paper   = built-in simulator, needs no account or credentials
+# ctrader = cTrader demo account, needs the credentials in .env
+broker: ctrader
+
+symbols:
+  - EURUSD
+
+# Multi-hour swing trading: decisions on 1-hour and 4-hour bars
+timeframes:
+  - H1
+  - H4
+
+heartbeat_seconds: 60
+
+# Strategy run on each closed bar of the first timeframe above. Its orders go
+# through the risk gate. Remove or comment out this line to trade nothing.
+# sma_cross is a plumbing example, not a recommended strategy.
+strategy: sma_cross
+
+# Starting balance for the paper simulator only
+paper_starting_balance: 100.0
+paper_currency: USD

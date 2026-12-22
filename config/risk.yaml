@@ -1,0 +1,19 @@
+# Risk limits. These apply in sandbox and live alike.
+# They are starting defaults chosen by the owner, not advice.
+# The risk gate in bot/risk/gate.py enforces them on every order.
+
+# Fixed trade size in lots (0.01 is the usual broker minimum)
+fixed_lot: 0.01
+
+# Position limits
+max_open_positions: 2
+max_positions_per_symbol: 1
+
+# Every order must carry a stop-loss held at the broker
+require_stop_loss: true
+
+# Stop trading for the day after this many losing trades
+daily_max_losing_trades: 3
+
+# Halt (manual restart only) when equity falls this far below its peak
+max_drawdown_pct: 10.0

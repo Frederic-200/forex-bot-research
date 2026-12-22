@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p-forex"
+version = "0.1.0"
+description = "Personal forex automation bot with sandbox and live modes"
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml>=6.0",
+    # Time zone data for the 5pm New York trading-day boundary (Windows has none)
+    "tzdata",
+]
+
+[project.optional-dependencies]
+# Official cTrader Open API SDK (Protobuf message definitions)
+ctrader = [
+    "ctrader-open-api>=0.9",
+    # The SDK loads Twisted, which warns on every start without this. The bot
+    # connects with Python's own TLS (ctrader_transport.py), not Twisted.
+    "service-identity>=24.1",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["bot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

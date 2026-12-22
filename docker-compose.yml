@@ -1,0 +1,34 @@
+# Local stack: the bot, and a read-only status page.
+
+services:
+  bot:
+    build: .
+    container_name: p-forex-bot
+    # .env is optional in sandbox; it is required once broker credentials exist
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MODE: ${MODE:-sandbox}
+      CONFIRM_LIVE: ${CONFIRM_LIVE:-no}
+    volumes:
+      # Config is mounted read-only so edits apply on restart without a rebuild
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    restart: unless-stopped
+    # On stop the bot finishes the step it is in (an order can wait 15 seconds)
+    stop_grace_period: 30s
+
+  # Status page at http://localhost:8080 on this machine only. It gets the
+  # data folder read-only and no credentials; it cannot trade.
+  dashboard:
+    build: .
+    container_name: p-forex-dashboard
+    command: ["python", "-m", "bot.dashboard"]
+    environment:
+      DASHBOARD_PORT: "8080"
+    volumes:
+      - ./data:/app/data:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
